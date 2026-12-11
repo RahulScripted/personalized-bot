@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "ApplyPilot AI",
+  "version": "0.1.0",
+  "description": "Private job application copilot. Fills forms, never submits.",
+  "action": { "default_popup": "index.html", "default_title": "ApplyPilot AI" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:8787/*"]
+}
